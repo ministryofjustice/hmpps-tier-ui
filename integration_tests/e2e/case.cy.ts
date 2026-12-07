@@ -1,7 +1,13 @@
 import CasePage from '../pages/case'
 import Page from '../pages/page'
+import { checkAccessibility } from '../support/utils'
 
 context('V2 case view screen', () => {
+  it('meets WCAG 2.2 AA accessibility standards', () => {
+    cy.visit('/v2/case/A000001')
+    checkAccessibility()
+  })
+
   it('displays case details header', () => {
     cy.visit('/v2/case/A000001')
     const page = Page.verifyOnPage(CasePage)

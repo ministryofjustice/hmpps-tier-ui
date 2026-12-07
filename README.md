@@ -101,6 +101,11 @@ npm run int-test
 npm run int-test-ui
 ```
 
+The automated WCAG 2.2 AA checks exclude the shared fallback header when it is present, because it is supplied by the
+probation frontend components dependency. The normal PDS header and the rest of the page remain in scope.
+If violations are found, an HTML report is saved to `integration_tests/reports/accessibility.html`. In GitHub Actions,
+this report and the Cypress JUnit results are available in the `npm_integration_test_artifacts` workflow artifact.
+
 ### Dependency Checks
 
 The template project has implemented some scheduled checks to ensure that key dependencies are kept up to date.

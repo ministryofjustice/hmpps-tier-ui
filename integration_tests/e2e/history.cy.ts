@@ -2,9 +2,14 @@ import CalculationPage from '../pages/calculation'
 import HistoryPage from '../pages/history'
 import Page from '../pages/page'
 import SummaryPage from '../pages/summary'
-import { expectNormalisedText } from '../support/utils'
+import { checkAccessibility, expectNormalisedText } from '../support/utils'
 
 context('History page', () => {
+  it('meets WCAG 2.2 AA accessibility standards', () => {
+    cy.visit('/v3/case/A000006/history')
+    checkAccessibility()
+  })
+
   it('displays the history page', () => {
     cy.visit('/v3/case/A000006/history')
     const page = Page.verifyOnPage(HistoryPage)
