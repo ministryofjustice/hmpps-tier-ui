@@ -4,10 +4,10 @@
   "registry": "https://registry.npmjs.org",
   "allowlist": [
     {
-      "braces": {
+      "GHSA-c6wh-w8c3-cv3g|mv>rimraf>glob": {
         "active": true,
-        "expiry": "2026-12-01",
-        "notes": "No untrusted brace expansion"
+        "expiry": "2027-03-01",
+        "notes": "Bunyan 1 depends on mv and rimraf 2, which expects the legacy glob callback API. Both mv call sites pass disableGlob: true, and the app does not use Bunyan's rotating-file stream."
       }
     }
   ]
