@@ -1,6 +1,6 @@
 {
   "reporterEnabled": "spec, mocha-junit-reporter",
-  "reporterOptions": {
+  "mochaJunitReporterReporterOptions": {
     "mochaFile": "test_results/cypress/results-[hash].xml"
   }
 }

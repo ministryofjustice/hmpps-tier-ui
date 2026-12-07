@@ -2,9 +2,14 @@ import Page from '../pages/page'
 import CalculationPage from '../pages/calculation'
 import HistoryPage from '../pages/history'
 import SummaryPage from '../pages/summary'
-import { expectNormalisedText } from '../support/utils'
+import { checkAccessibility, expectNormalisedText } from '../support/utils'
 
 context('Summary page', () => {
+  it('meets WCAG 2.2 AA accessibility standards', () => {
+    cy.visit('/v3/case/A000006')
+    checkAccessibility()
+  })
+
   it('displays the summary page', () => {
     cy.visit('/case/A000006')
     cy.location('pathname').should('eq', '/v3/case/A000006')
