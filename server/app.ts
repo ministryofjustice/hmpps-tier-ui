@@ -1,6 +1,7 @@
 import express from 'express'
 
 import createError from 'http-errors'
+import { telemetryMiddleware } from '@ministryofjustice/hmpps-azure-telemetry'
 import nunjucksSetup from './utils/nunjucksSetup'
 import errorHandler from './errorHandler'
 import authorisationMiddleware from './middleware/authorisationMiddleware'
@@ -18,7 +19,7 @@ import setUpWebSession from './middleware/setUpWebSession'
 import routes from './routes'
 import type { Services } from './services'
 import setUpFliptClient from './middleware/setUpFliptClient'
-import { telemetryMiddleware } from '@ministryofjustice/hmpps-azure-telemetry'
+
 
 export default async function createApp(services: Services): Promise<express.Application> {
   const app = express()
