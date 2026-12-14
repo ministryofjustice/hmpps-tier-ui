@@ -32,7 +32,7 @@ context('Summary page', () => {
       .should('contain.text', 'Dynamic')
     page.warnings().should('not.exist')
 
-    expectNormalisedText(page.summaryText(), 'Alex Rivera has a tier of B, based on reoffending.')
+    expectNormalisedText(page.summaryText(), 'Alex Rivera has a tier of B, based on risk of reoffending.')
     page.summaryLink('Reoffending').should('have.attr', 'href', '/v3/case/A000006/calculation/#reoffending')
     page.summaryRow('Reoffending').should('contain.text', 'B')
     page.summaryRow('Sexual reoffending').should('contain.text', 'E')
