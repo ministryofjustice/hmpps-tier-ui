@@ -61,7 +61,7 @@ export default function caseV3Routes(router: Router, { hmppsAuthClient }: Servic
         DEFAULT: () => {
           const primarySources = Object.entries(stepResults)
             .filter(([_, result]) => result.tier === derivedTier)
-            .map(([key, _]: StepResultEntry) => StepTitles[key])
+            .map(([key, _]: StepResultEntry) => (key === 'reoffending' ? 'Risk of reoffending' : StepTitles[key]))
           const provisionalTip =
             '<abbr title="A tier is provisional if it is not based on a dynamic assessment and cannot be inferred from other factors.">provisional</abbr>'
           return `${fullName} has a${provisional ? ` ${provisionalTip}` : ''} tier of <strong>${tierCalculation.tierScore}</strong>, based on ${primarySources.length ? joinWithAnd(primarySources) : 'the recorded calculation'}.`
