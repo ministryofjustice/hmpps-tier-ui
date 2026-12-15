@@ -1,6 +1,9 @@
 import express from 'express'
 
 import createError from 'http-errors'
+
+import { telemetryMiddleware } from '@ministryofjustice/hmpps-azure-telemetry'
+
 import nunjucksSetup from './utils/nunjucksSetup'
 import errorHandler from './errorHandler'
 import authorisationMiddleware from './middleware/authorisationMiddleware'
@@ -36,6 +39,7 @@ export default async function createApp(services: Services): Promise<express.App
   app.use(authorisationMiddleware(['ROLE_TIER_SERVICE_USER']))
   app.use(setUpCsrf())
   app.use(setUpCurrentUser())
+  app.use(telemetryMiddleware.addUserMetadataToTelemetry())
   app.use(setUpFrontendComponents())
   app.use(await setUpFliptClient())
 
