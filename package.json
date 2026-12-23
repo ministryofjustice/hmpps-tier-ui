@@ -106,6 +106,9 @@
     "wiremock": "^3.13.2"
   },
   "overrides": {
+    "@ministryofjustice/hmpps-probation-frontend-components": {
+      "sanitize-html@2.18.1": "2.18.2"
+    },
     "@opentelemetry/core@<2.8.0": "^2.8.0",
     "@opentelemetry/instrumentation-http": "^0.222.0",
     "glob@>=10": "^14.0.6",
