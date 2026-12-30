@@ -113,6 +113,6 @@
     "@opentelemetry/instrumentation-http": "^0.222.0",
     "glob@>=10": "^14.0.6",
     "minimatch@>=7 <12": "^11.0.8",
-    "tar": "^8.1.4"
+    "tar": "^8.2.3"
   }
 }
