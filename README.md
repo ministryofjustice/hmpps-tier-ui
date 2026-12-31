@@ -11,21 +11,16 @@ Try it out in the dev environment: https://tier-dev.hmpps.service.justice.gov.uk
 
 You'll need to install:
 
-* [Node 24.x](https://nodejs.org/download/release/latest-v24.x)*
-* [Docker](https://www.docker.com/)
+* [Node.js 26.x](https://nodejs.org/download/release/latest-v26.x)
 
-*If you're already using [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm), run:
-`nvm install --latest-npm` at the project root to install the correct Node version automatically.
+If you use [nvm](https://github.com/nvm-sh/nvm) or [fnm](https://github.com/Schniz/fnm), run `nvm install` or `fnm use --install-if-missing` at the project root to select the Node.js version from `.nvmrc`.
 
-### Dependencies
+## Installing dependencies
+By default no pre or post install scripts will be run during npm install. Instead a list of configured install scripts will be run via the npm script allowlist tool.
 
-Install NPM package dependencies:
+Instead of running npm install, run npm run setup - this will run an npm ci to install any dependencies and then run any configured install scripts.
 
-```shell
-npm install
-```
-
-### Run the service
+## Run the service
 
 To run the service locally with an in-memory session store, a local user account, and dependencies running in WireMock:
 
